@@ -11,7 +11,7 @@ metadata:
 
 # Translate Posts to Multilingual
 
-## Concept Definations
+## Concept Definitions
 * `Post / Posts`: Markdown `*.md` files to write blog or documentation.
 * `Register / Registers`: TypeScript `*.ts` files to define posts registries.
 
@@ -19,27 +19,27 @@ metadata:
 Because the workflow is long and complex, pseudocode is used below to illustrate it.
 ```py
 def current_call(user_input):
-    # 1. 检查暂存区的变更
+    # 1. Inspect staged area changes
     stage_area_info = get_stage_area_info()
 
-    # 2. 中断未选
+    # 2. Exit current call session when staged area empty
     if not stage_area_has_post_or_register_modified(stage_area_info):
-        agent.say("要将翻译的 Post / Posts 或 Register 放到暂存区")
+        agent.say("Stage the Post / Posts or Register that need to be translated")
         return
 
-    # 3. 确定修改范围
+    # 3. Determine modification scope
     target_scope = agent.think(stage_area_info)
     
-    # 4. 确定生成语言类型
+    # 4. Determine generating languages types
     if not (target_languages := user_input.target_languages):
         files = agent.read_project_files()
         target_languages = agent.think(files)
 
-    # 5. 更新 `Register / Registers`
+    # 5. Write `Register / Registers`
     if target_scope.registers:
         agent.write_file(target_scope.registers, target_languages)
 
-    # 6. 更新 `Post / Posts`
+    # 6. Write `Post / Posts`
     for post in target_scope.posts:
         extra_descriptions = []
         while True:
@@ -51,16 +51,16 @@ def current_call(user_input):
 
             break
 
-    # 7. 验证编译是否通过
+    # 7. Check whether build successful
     agent.exec("pnpm build")
 
-    # 7. 验证并汇报
+    # 8. Verify and report
     res = agent.exec("git --no-pager diff")
     report = agent.think(res)
     agent.say(report)
 ```
 
-## Pseudocode Definations
+## Pseudocode Definitions
 ```py
 class Agent:
     def exec(command: str):
@@ -83,7 +83,7 @@ class Agent:
             prompt: str,
             *options: str
     ):
-        """弹出选择表单"""
+        """Show a selection form"""
         ...
 
     def get_user_comfirm(
@@ -91,14 +91,14 @@ class Agent:
             prompt: str,
             *options: str
     ):
-        """弹出确定表单"""
+        """Show a confirmation form"""
         self.get_user_selects(prompt, "Yes", "No")
 
     def get_user_input(
             self,
             prompt: str
     ):
-        """弹出输入框表单"""
+        """Show an input form"""
         ...
 ```
 ```py
@@ -111,17 +111,17 @@ def get_stage_area_info():
 ```
 ```py
 def stage_area_has_post_or_register_modified(stdout):
-    """暂存区至少要有 1 处 Post 或 register 被修改"""
+    """The staged area must contain at least one modified Post or register"""
     return agent.think(stdout)
 ```
 
 ## TIPs
-### 5. 更新 `Register / Registers`
-* 最小改动
-* 遵循现有写法
-### 6. 更新 `Post / Posts`
-* 禁止省略内容
-* 禁止概括内容
-* 禁止添加原文没有依据的事实
-* 保留文档结构、代码块、命令、标识符、URL、图片路径
-* 保持术语、语气、和格式与原文及同目录的其他 Post 一致
+### 5. Write `Register / Registers`
+* Make the smallest possible change
+* Follow the existing conventions
+### 6. Write `Post / Posts`
+* Do not omit content
+* Do not summarize content
+* Do not add facts unsupported by the original text
+* Preserve document structure, code blocks, commands, identifiers, URLs, and image paths
+* Keep terminology, tone, and formatting consistent with the original text and other Posts in the same directory
