@@ -10,3 +10,7 @@ metadata:
 ---
 
 # Translate Posts to Multilingual
+
+## Definations
+* `Post / Posts`: Markdown `*.md` files to write blog or documentation.
+* `Register / Registers`: TypeScript `*.ts` files to define posts registries.
